@@ -1,0 +1,8 @@
+{
+  "kind": "git-head",
+  "upstream": "https://github.com/RogerNavelsaker/strava-cli.git",
+  "version_file": "flake.nix",
+  "version_regex": "rev = \"([0-9a-f]{40})\"",
+  "pinned_paths": [],
+  "sync_script": "bash update.sh"
+}
