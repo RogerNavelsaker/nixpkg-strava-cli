@@ -6,7 +6,7 @@ Nix packaging for [`strava-cli`](https://github.com/RogerNavelsaker/strava-cli),
 - Pin lives in the `pin` block of `flake.nix` (`version`, `rev`, `hash`, `cargoHash`). Version comes from upstream `Cargo.toml`.
 - `doCheck = false`: upstream's own CI runs `cargo test`.
 - Outputs (x86_64-linux): `packages.{default,strava-cli}`, `apps.default`, `checks.{package,smoke}`.
-  The smoke check runs `strava --version` and `strava api list` (no network, no credentials).
+  The smoke check asserts the pinned `strava --version` and validates `strava --robot-mode api list`, which reads the bundled registry without credentials or network access.
 
 ## Usage
 
