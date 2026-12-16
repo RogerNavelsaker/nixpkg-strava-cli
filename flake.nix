@@ -40,8 +40,10 @@
             doCheck = false;
             meta = {
               description = "Rust CLI for the Strava API v3 with per-user OAuth profiles";
+              homepage = "https://github.com/RogerNavelsaker/strava-cli";
               license = with pkgs.lib.licenses; [ mit asl20 ];
               mainProgram = "strava";
+              platforms = pkgs.lib.platforms.linux;
             };
           };
         in { inherit strava-cli; };
@@ -50,7 +52,11 @@
         let p = packagesFor system; in p // { default = p.strava-cli; });
 
       apps = forAllSystems (system: {
-        default = { type = "app"; program = "${(packagesFor system).strava-cli}/bin/strava"; };
+        default = {
+          type = "app";
+          program = "${(packagesFor system).strava-cli}/bin/strava";
+          meta.description = "Strava API v3 CLI";
+        };
       });
 
       checks = forAllSystems (system:
@@ -59,10 +65,11 @@
           pkg = (packagesFor system).strava-cli;
         in {
           package = pkg;
-          smoke = pkgs.runCommand "strava-cli-smoke" { } ''
+          smoke = pkgs.runCommand "strava-cli-smoke" { nativeBuildInputs = [ pkgs.jq ]; } ''
             export HOME=$TMPDIR
-            ${pkg}/bin/strava --version | grep -F "${pin.version}"
-            ${pkg}/bin/strava api list | head -n 5 | grep .
+            version=$(${pkg}/bin/strava --version)
+            test "$version" = "strava ${pin.version}"
+            ${pkg}/bin/strava --robot-mode api list | jq -e '.ok == true and (.data | type == "array" and length > 0 and all(.[]; (.id | type) == "string"))' >/dev/null
             touch $out
           '';
         });
