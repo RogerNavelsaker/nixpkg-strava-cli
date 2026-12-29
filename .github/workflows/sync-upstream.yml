@@ -1,0 +1,15 @@
+name: Sync Upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "42 */6 * * *"
+
+permissions:
+  contents: write
+  actions: write # dispatch ci.yml after a sync/refresh push
+
+jobs:
+  sync:
+    uses: RogerNavelsaker/nixpkgs/.github/workflows/reusable-sync-upstream.yml@main
+    secrets: inherit
