@@ -16,8 +16,8 @@
       # Pin block: rewritten by update.sh. Keep one assignment per line.
       pin = {
         version = "0.1.0"; # Cargo.toml [package].version at rev
-        rev = "1f22920653cf0a3ec69de76e2edac82290e65e4b";
-        hash = "sha256-Ss9J4jNYNZ+6GchwlMED39TXdOXscnI72RbbFCpW53c=";
+        rev = "a2b5ad106b76160d629a29a4480273046c7ea1c1";
+        hash = "sha256-RtoigmGD1Fq4T2C1vyKS0MpkPcN+PRemrHX3z9Ot5Bc=";
         cargoHash = "sha256-l/5J81BdsUJ5fK5/fo04pAo+w+dZMAgsyvrG8M1jS6o=";
       };
 
